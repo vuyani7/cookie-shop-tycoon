@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d32">
+  <title>Kevin’s Cookie Shop Tycoon</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.5 4 4 0 0 1-5-5 4.5 4.5 0 0 1-4.5-4.5Z"/><path d="M8 9h.01m5 5h.01m-6 1h.01m4 3h.01" stroke-width="2.8"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4m.1 2.8h.01"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 11a8.5 8.5 0 1 1 1.9 6.4M3.5 5.5V11H9"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 5h1m4 0h1"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 7V5a2 2 0 0 0-2.5-1.9l-12 3A2 2 0 0 0 4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M4 8h14a2 2 0 0 1 2 2v2"/><path d="M21 12h-5a2 2 0 0 0 0 4h5z"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 7-8m-6 0h6v6"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 13 12 21l-9-9V4h8l9 9Z"/><path d="M7.5 8.5h.01" stroke-width="2.8"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m14 8 7-4v14l-7-4H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h9Zm0 0v6m-7 0 2 6h4l-2-6"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-4.5 2.6 3 3 0 0 1-4.5 0 3 3 0 0 1-4.5 0A3 3 0 0 1 3 10Z"/><path d="M10 20v-4h4v4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6.4M4 5v6h6m2-4v5l3 2"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 1 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v6m-4 0h8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#i-cookie"/></svg></span>
+        <span>Kevin’s Cookie Shop</span>
+      </div>
+      <nav class="header-actions" aria-label="Game controls">
+        <button class="quiet-button" id="help-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>How to play</button>
+        <button class="quiet-button restart-button" id="restart-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Restart</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container dashboard">
+    <section class="hero" aria-labelledby="game-title">
+      <div class="hero-content">
+        <p class="eyebrow"><span aria-hidden="true"></span>The 30-day challenge</p>
+        <h1 id="game-title">Kevin’s Cookie Shop <em>Tycoon</em></h1>
+        <p class="hero-description">Start with $100 and see how much you can earn in 30 days.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-outer"></div>
+        <div class="orbit orbit-inner"></div>
+        <span class="sparkle sparkle-one">✦</span>
+        <span class="sparkle sparkle-two">✦</span>
+        <span class="sparkle sparkle-three">✧</span>
+        <img src="assets/cookie-stack.png" width="850" height="567" alt="">
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Shop overview">
+      <div class="stat card">
+        <span class="stat-icon stat-icon-day"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+        <div class="stat-content">
+          <span class="stat-label">Day</span>
+          <div class="stat-value"><span id="current-day">1</span> <span class="stat-total">/ 30</span></div>
+          <progress id="day-progress" max="30" value="0" aria-label="Days completed"></progress>
+        </div>
+      </div>
+      <div class="stat card">
+        <span class="stat-icon stat-icon-cash"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>
+        <div class="stat-content">
+          <span class="stat-label">Cash balance</span>
+          <div class="stat-value" id="cash-balance">$100.00</div>
+        </div>
+      </div>
+      <div class="stat card">
+        <span class="stat-icon stat-icon-profit"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>
+        <div class="stat-content">
+          <span class="stat-label">Total profit</span>
+          <div class="stat-value" id="total-profit">$0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="play-grid">
+      <section class="card play-card" id="planning-panel" aria-labelledby="plan-title">
+        <form id="day-plan" novalidate>
+          <div class="panel-heading">
+            <h2 id="plan-title">Plan your day</h2>
+            <p id="plan-description">Decide what goes into today’s batch.</p>
+          </div>
+
+          <fieldset id="plan-controls" aria-labelledby="plan-title">
+            <div class="plan-row">
+              <span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#i-cookie"/></svg></span>
+              <div class="field-copy">
+                <label for="cookies">Cookies to bake</label>
+                <small id="cookies-hint">$0.50 each to bake</small>
+              </div>
+              <div class="stepper">
+                <button type="button" data-for="cookies" data-direction="-1" aria-label="Bake 5 fewer cookies">−</button>
+                <input id="cookies" name="cookies" type="text" inputmode="numeric" value="30" autocomplete="off" aria-describedby="cookies-hint">
+                <button type="button" data-for="cookies" data-direction="1" aria-label="Bake 5 more cookies">+</button>
+              </div>
+            </div>
+            <div class="plan-row">
+              <span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span>
+              <div class="field-copy">
+                <label for="price">Price per cookie</label>
+                <small id="price-hint">Higher prices can lower demand</small>
+              </div>
+              <div class="stepper">
+                <button type="button" data-for="price" data-direction="-1" aria-label="Lower price by 25 cents">−</button>
+                <span class="money-input"><span aria-hidden="true">$</span><input id="price" name="price" type="text" inputmode="decimal" value="2.50" autocomplete="off" aria-describedby="price-hint"></span>
+                <button type="button" data-for="price" data-direction="1" aria-label="Raise price by 25 cents">+</button>
+              </div>
+            </div>
+            <div class="plan-row">
+              <span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#i-megaphone"/></svg></span>
+              <div class="field-copy">
+                <label for="advertising">Advertising</label>
+                <small id="advertising-hint">Spend to reach more customers</small>
+              </div>
+              <div class="stepper">
+                <button type="button" data-for="advertising" data-direction="-1" aria-label="Lower advertising by one dollar">−</button>
+                <span class="money-input"><span aria-hidden="true">$</span><input id="advertising" name="advertising" type="text" inputmode="decimal" value="5.00" autocomplete="off" aria-describedby="advertising-hint"></span>
+                <button type="button" data-for="advertising" data-direction="1" aria-label="Raise advertising by one dollar">+</button>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="plan-footer">
+            <div class="cost-preview"><span id="cost-label">Estimated expenses</span><output id="estimated-expenses" for="cookies advertising">$20.00</output></div>
+            <p id="plan-error" class="form-error" aria-live="polite" hidden></p>
+            <button type="submit" class="primary-button wide-button" id="open-shop"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg>Open shop<svg class="icon action-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <div class="closed-status" id="shop-closed" hidden><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Shop closed for the day</div>
+          </div>
+        </form>
+
+        <div class="finish" id="finish" hidden>
+          <div class="finish-icon"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></div>
+          <h2 id="finish-title" tabindex="-1">Thirty days in the books</h2>
+          <p>You finished the challenge with <strong id="final-cash">$100.00</strong> in cash.</p>
+          <dl class="finish-stats">
+            <div><dt>Cookies sold</dt><dd id="final-sold">0</dd></div>
+            <div><dt>Total profit</dt><dd id="final-profit">$0.00</dd></div>
+          </dl>
+          <button type="button" class="primary-button wide-button" id="play-again"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Play again</button>
+        </div>
+      </section>
+
+      <section class="card play-card results-card" aria-labelledby="results-title">
+        <div class="panel-heading results-heading">
+          <h2 id="results-title" tabindex="-1">Daily results</h2>
+          <span class="day-chip" id="result-day">Day 1</span>
+        </div>
+        <div class="empty-results" id="empty-results">
+          <div class="empty-illustration" aria-hidden="true">
+            <div class="chart-grid"><i></i><i></i><i></i></div>
+            <span class="chart-sparkle">✦</span>
+          </div>
+          <h3>No sales yet</h3>
+          <p>Open the shop to see how your day went.</p>
+        </div>
+        <div class="results-body" id="results-body" hidden>
+          <div class="shop-scene" id="shop-scene" aria-hidden="true" hidden>
+            <div class="scene-shop">
+              <span class="scene-sign">Cookies</span>
+              <span class="scene-awning"></span>
+              <span class="scene-window">🍪</span>
+            </div>
+            <div class="scene-customers" id="scene-customers"></div>
+          </div>
+          <div class="sales-summary">
+            <div>
+              <span class="stat-label">Cookies sold</span>
+              <div class="sales-value"><strong id="daily-sold">0</strong><span id="daily-baked"> / 0 baked</span></div>
+            </div>
+            <span class="result-cookie"><svg class="icon" aria-hidden="true"><use href="#i-cookie"/></svg></span>
+          </div>
+          <dl class="results-list">
+            <div><dt>Revenue</dt><dd id="daily-revenue">$0.00</dd></div>
+            <div><dt>Expenses</dt><dd id="daily-expenses">$0.00</dd></div>
+            <div><dt>Profit</dt><dd id="daily-profit">$0.00</dd></div>
+            <div><dt>Remaining cash</dt><dd id="daily-cash">$100.00</dd></div>
+          </dl>
+          <p class="result-note" id="result-note" hidden></p>
+        </div>
+        <button type="button" class="primary-button wide-button next-button" id="next-day" hidden>Next day<svg class="icon action-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </section>
+    </div>
+
+    <section class="card history-card" aria-labelledby="history-title">
+      <div class="history-heading">
+        <div class="history-title"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg><h2 id="history-title">Sales history</h2></div>
+        <span id="history-count">0 days completed</span>
+      </div>
+      <div class="table-wrapper" id="table-wrapper" hidden>
+        <table>
+          <thead><tr><th scope="col">Day</th><th scope="col">Sold</th><th scope="col">Revenue</th><th scope="col">Expenses</th><th scope="col">Profit</th><th scope="col">Cash</th></tr></thead>
+          <tbody id="sales-history"></tbody>
+        </table>
+      </div>
+      <p class="empty-history" id="empty-history">Completed days will appear here.</p>
+    </section>
+  </main>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <h2 id="help-title">How to play</h2>
+    <p>You have $100 and 30 days to earn as much profit as you can.</p>
+    <ul class="help-list">
+      <li><strong>Bake a batch.</strong> Each cookie costs $0.50 to make. Unsold cookies are cleared at closing.</li>
+      <li><strong>Set your price.</strong> Cheaper cookies attract more buyers. Demand changes daily and weekends are busier.</li>
+      <li><strong>Advertise.</strong> Ads bring in more customers, with smaller gains as you spend more. Baking and ads are paid from your cash up front.</li>
+      <li><strong>Open the shop.</strong> Review your results, then select <strong>Next day</strong> to plan another batch.</li>
+    </ul>
+    <form method="dialog" class="dialog-actions"><button class="primary-button" autofocus>Got it</button></form>
+  </dialog>
+
+  <dialog id="restart-dialog" aria-labelledby="restart-title">
+    <h2 id="restart-title">Restart your shop?</h2>
+    <p>Your sales history will be cleared and you’ll start again on Day 1 with $100.</p>
+    <form method="dialog" class="dialog-actions">
+      <button class="quiet-button cancel-button" value="cancel" autofocus>Cancel</button>
+      <button class="primary-button" value="restart">Restart game</button>
+    </form>
+  </dialog>
+</body>
+</html>
