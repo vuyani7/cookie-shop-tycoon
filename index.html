@@ -89,30 +89,7 @@
           </div>
 
           <fieldset id="plan-controls" aria-labelledby="plan-title">
-            <div class="plan-row">
-              <span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#i-cookie"/></svg></span>
-              <div class="field-copy">
-                <label for="cookies">Cookies to bake</label>
-                <small id="cookies-hint">$0.50 each to bake</small>
-              </div>
-              <div class="stepper">
-                <button type="button" data-for="cookies" data-direction="-1" aria-label="Bake 5 fewer cookies">−</button>
-                <input id="cookies" name="cookies" type="text" inputmode="numeric" value="30" autocomplete="off" aria-describedby="cookies-hint">
-                <button type="button" data-for="cookies" data-direction="1" aria-label="Bake 5 more cookies">+</button>
-              </div>
-            </div>
-            <div class="plan-row">
-              <span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span>
-              <div class="field-copy">
-                <label for="price">Price per cookie</label>
-                <small id="price-hint">Higher prices can lower demand</small>
-              </div>
-              <div class="stepper">
-                <button type="button" data-for="price" data-direction="-1" aria-label="Lower price by 25 cents">−</button>
-                <span class="money-input"><span aria-hidden="true">$</span><input id="price" name="price" type="text" inputmode="decimal" value="2.50" autocomplete="off" aria-describedby="price-hint"></span>
-                <button type="button" data-for="price" data-direction="1" aria-label="Raise price by 25 cents">+</button>
-              </div>
-            </div>
+            <div class="cookie-menu" id="cookie-menu"></div>
             <div class="plan-row">
               <span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#i-megaphone"/></svg></span>
               <div class="field-copy">
@@ -128,7 +105,7 @@
           </fieldset>
 
           <div class="plan-footer">
-            <div class="cost-preview"><span id="cost-label">Estimated expenses</span><output id="estimated-expenses" for="cookies advertising">$20.00</output></div>
+            <div class="cost-preview"><span id="cost-label">Estimated expenses</span><output id="estimated-expenses" for="cookies oatmeal-cookies double-chocolate-cookies advertising">$20.00</output></div>
             <p id="plan-error" class="form-error" aria-live="polite" hidden></p>
             <button type="submit" class="primary-button wide-button" id="open-shop"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg>Open shop<svg class="icon action-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             <div class="closed-status" id="shop-closed" hidden><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Shop closed for the day</div>
@@ -176,6 +153,7 @@
             </div>
             <span class="result-cookie"><svg class="icon" aria-hidden="true"><use href="#i-cookie"/></svg></span>
           </div>
+          <ul class="variety-results" id="variety-results" aria-label="Sales by cookie variety"></ul>
           <dl class="results-list">
             <div><dt>Revenue</dt><dd id="daily-revenue">$0.00</dd></div>
             <div><dt>Expenses</dt><dd id="daily-expenses">$0.00</dd></div>
@@ -203,12 +181,40 @@
     </section>
   </main>
 
+  <template id="variety-template">
+    <div class="variety-card" role="group">
+      <div class="variety-heading">
+        <svg class="icon" aria-hidden="true"><use href="#i-cookie"/></svg>
+        <strong class="variety-name"></strong>
+        <span class="variety-cost"></span>
+      </div>
+      <div class="variety-controls">
+        <div class="variety-field">
+          <label>Bake</label>
+          <div class="stepper">
+            <button type="button" data-direction="-1">−</button>
+            <input type="text" inputmode="numeric" autocomplete="off">
+            <button type="button" data-direction="1">+</button>
+          </div>
+        </div>
+        <div class="variety-field">
+          <label>Price per cookie</label>
+          <div class="stepper">
+            <button type="button" data-direction="-1">−</button>
+            <span class="money-input"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" autocomplete="off"></span>
+            <button type="button" data-direction="1">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
   <dialog id="help-dialog" aria-labelledby="help-title">
     <h2 id="help-title">How to play</h2>
     <p>You have $100 and 30 days to earn as much profit as you can.</p>
     <ul class="help-list">
-      <li><strong>Bake a batch.</strong> Each cookie costs $0.50 to make. Unsold cookies are cleared at closing.</li>
-      <li><strong>Set your price.</strong> Cheaper cookies attract more buyers. Demand changes daily and weekends are busier.</li>
+      <li><strong>Bake a batch.</strong> Choose how many of each variety to make. The menu shows the ingredient cost per cookie. Unsold cookies are cleared at closing.</li>
+      <li><strong>Set your prices.</strong> Start with the suggested price for each variety or set your own. Customers have different favorites, and higher prices can reduce sales. Weekends are busier.</li>
       <li><strong>Advertise.</strong> Ads bring in more customers, with smaller gains as you spend more. Baking and ads are paid from your cash up front.</li>
       <li><strong>Open the shop.</strong> Review your results, then select <strong>Next day</strong> to plan another batch.</li>
     </ul>
